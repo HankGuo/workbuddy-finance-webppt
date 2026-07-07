@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Demo 实际输出 · 由 WorkBuddy 计算</title>
+<style>
+:root{--red:#E63329;--blue:#1E5BB8;--green:#2E8B57;--black:#111;--paper:#FBF8F1;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:#1c1c1c;font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding:30px}
+.wrap{max-width:880px;margin:0 auto}
+h1{font-size:24px;border-left:12px solid var(--red);padding-left:14px}
+h2{font-size:19px;margin-top:34px;color:var(--blue)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;background:#fff}
+th,td{border:2px solid var(--black);padding:8px 10px;text-align:left}
+th{background:var(--black);color:#fff}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{border-top:3px solid var(--black);font-weight:800}
+.je{border:3px solid var(--black);background:#fff;padding:14px;font-family:Consolas,monospace;font-size:14px}
+.je .dr{color:var(--red)} .je .cr{color:var(--blue);padding-left:24px}
+.ok{display:inline-block;background:#eaf6ee;border:2px solid var(--green);color:var(--green);font-weight:800;padding:4px 12px;border-radius:6px}
+.note{border-left:8px solid var(--blue);background:#eef3fb;padding:10px 14px;margin:12px 0;font-size:13.5px}
+.meta{font-size:12px;color:#777;margin-top:40px;border-top:2px solid var(--black);padding-top:10px}
+</style></head><body><div class="wrap">
+
+<h1>Live Demo 实际输出</h1>
+<p class="note">以下是 WorkBuddy 读取上传 CSV 后<strong>真实计算</strong>的结果（非课件预写死数据）。证明：无三方插件、仅文件上传即可跑通。</p>
+
+<h2>DEMO ① 计提表 + 凭证草稿（accrual）</h2>
+<table>
+<thead><tr><th>计提项目</th><th>计算依据</th><th class="num">期间应计</th><th class="num">已入账</th><th class="num">本期补提</th></tr></thead>
+<tbody>
+<tr><td>工资(未付)</td><td>应发120000-5/31未付</td><td class='num'>120,000</td><td class='num'>0</td><td class='num'>120,000</td></tr>
+<tr><td>水电费</td><td>未到票-近3月均值</td><td class='num'>8,000</td><td class='num'>0</td><td class='num'>8,000</td></tr>
+<tr><td>软件摊销</td><td>年费60000/12</td><td class='num'>5,000</td><td class='num'>0</td><td class='num'>5,000</td></tr>
+<tr class="tot"><td colspan="2" style="text-align:right">合计</td><td class="num">133,000</td><td class="num">0</td><td class="num">133,000</td></tr>
+</tbody></table>
+<div class="je">
+<div style="font-weight:800;border-bottom:2px solid var(--black);padding-bottom:6px;margin-bottom:8px">JE-2026-05-ACC-01 · 期末计提（草稿）</div>
+<div class="dr">Dr 工资费用 <span style="float:right">120,000</span></div>
+<div class="dr">Dr 管理费用-水电 <span style="float:right">8,000</span></div>
+<div class="dr">Dr 软件摊销费 <span style="float:right">5,000</span></div>
+<div style="height:6px"></div>
+<div class="cr">Cr 应付职工薪酬 <span style="float:right">120,000</span></div>
+<div class="cr">Cr 其他应付款-水电 <span style="float:right">8,000</span></div>
+<div class="cr">Cr 预付软件费 <span style="float:right">5,000</span></div>
+</div>
+<h2>DEMO ② 银行余额调节表（reconciliation）</h2>
+<table>
+<thead><tr><th>银行侧</th><th class="num">金额</th><th>企业侧</th><th class="num">金额</th></tr></thead>
+<tbody>
+<tr><td>对账单余额</td><td class='num'>1,200,000</td><td>账面余额</td><td class='num'>1,180,000</td></tr>
+<tr><td>减:未兑现支票</td><td class='num'>-100,000</td><td>加:银行已收利息</td><td class='num'>12,000</td></tr>
+<tr><td>加:在途存款</td><td class='num'>90,000</td><td>减:手续费</td><td class='num'>-2,000</td></tr>
+<tr class="tot"><td>调节后余额</td><td class="num">1,190,000</td><td>调节后余额</td><td class="num">1,190,000</td></tr>
+</tbody></table>
+<p><span class="ok">✔ 两侧调节后一致，差异全额解释</span></p>
+<div class="note">原始差异（对账单 1,200,000 − 账面 1,180,000 = 20,000）由未兑现支票/在途存款/利息/手续费四项全额解释，无需编数。</div>
+
+<div class="meta">生成于 WorkBuddy live demo · 数据来自 demo-live/*.csv · 计算由 Python 实时执行</div>
+</div></body></html>
