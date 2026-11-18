@@ -1,5 +1,8 @@
 # WorkBuddy 财务课件（WebPPT 翻页版）
 
+> 📌 **课件源文件 · 静态部署** —— 本仓库是线下工作坊课件的源码：**代码基本冻结，内容随课程版本更新**。
+> 课件随 WorkBuddy 财务工作坊交付；主站与更多内容见 [aichi.food](https://aichi.food)。
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > 财务人用 WorkBuddy 工作坊课件 · 浏览器翻页版（HTML 单页）
